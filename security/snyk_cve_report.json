@@ -1,0 +1,36 @@
+{
+  "scan_metadata": {
+    "scanner": "Snyk Open Source / Enterprise AppSec",
+    "repository": "anz-payments-modernisation-demo",
+    "compliance_framework": "APRA CPS 234 - Critical Vulnerability Remediation SLA (14 Days)",
+    "scan_timestamp": "2026-12-10T02:15:00Z"
+  },
+  "vulnerabilities": [
+    {
+      "id": "SNYK-PYTHON-CRYPTOGRAPHY-3205882",
+      "cve": "CVE-2023-23931",
+      "severity": "CRITICAL",
+      "cvss_score": 9.1,
+      "package_name": "cryptography",
+      "installed_version": "38.0.1",
+      "fixed_in": ["42.0.4", "43.0.1"],
+      "exploit_maturity": "Proof of Concept",
+      "title": "Memory Corruption via Cipher.update_into in OpenSSL bindings",
+      "affected_paths": ["src/api/auth_handler.py"],
+      "remediation_guidance": "Upgrade cryptography to >=42.0.4 and verify JWT signature validation tests."
+    },
+    {
+      "id": "SNYK-PYTHON-PYJWT-2849059",
+      "cve": "CVE-2022-29217",
+      "severity": "HIGH",
+      "cvss_score": 7.4,
+      "package_name": "PyJWT",
+      "installed_version": "2.3.0",
+      "fixed_in": ["2.4.0", "2.8.0"],
+      "exploit_maturity": "Mature",
+      "title": "Key Confusion / Algorithm Mismatch in JWT Verification",
+      "affected_paths": ["src/api/auth_handler.py"],
+      "remediation_guidance": "Upgrade PyJWT to >=2.8.0 and explicitly enforce allowed algorithms list ['RS256'] on decode."
+    }
+  ]
+}
